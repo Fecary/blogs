@@ -2,18 +2,11 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-      </profile>
-      <profile name="Annotation profile for blogs" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$PROJECT_DIR$/../../Maven/apache-maven-3.8.8/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-        </processorPath>
         <module name="blog" />
         <module name="blog-admin" />
         <module name="blog-framwork" />
@@ -25,11 +18,11 @@
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="blog" options="-parameters" />
-      <module name="blog-admin" options="-parameters" />
-      <module name="blog-framwork" options="-parameters" />
+      <module name="blog" options="" />
+      <module name="blog-admin" options="" />
+      <module name="blog-framwork" options="" />
       <module name="blog-front" options="-parameters" />
-      <module name="blogs" options="-parameters" />
+      <module name="blogs" options="" />
     </option>
   </component>
 </project>
