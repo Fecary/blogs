@@ -61,6 +61,10 @@ rag:
   document-path: ./documents
   # 是否启用自动索引
   auto-index: true
+  # CSV文件路径
+  csv-file-path: data/blog_qa.csv
+  # 是否自动加载CSV文件
+  auto-load-csv: true
   # 分块大小
   chunk-size: 1000
   # 分块重叠

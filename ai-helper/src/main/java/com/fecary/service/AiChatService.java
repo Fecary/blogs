@@ -130,7 +130,7 @@ public class AiChatService {
 
         // 2. 构建上下文
         String context = documents.stream()
-                .map(Document::getContent)
+                .map(Document::getText)
                 .collect(Collectors.joining("\n\n"));
 
         // 3. 构建增强提示词

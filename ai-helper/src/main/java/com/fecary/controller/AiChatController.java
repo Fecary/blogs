@@ -3,6 +3,7 @@ package com.fecary.controller;
 import com.fecary.entity.ChatMessage;
 import com.fecary.entity.ChatSession;
 import com.fecary.service.AiChatService;
+import com.fecary.service.CsvDocumentLoader;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.document.Document;
@@ -23,6 +24,7 @@ import java.util.Map;
 public class AiChatController {
 
     private final AiChatService aiChatService;
+    private final CsvDocumentLoader csvDocumentLoader;
 
     /**
      * 普通聊天接口
@@ -164,6 +166,45 @@ public class AiChatController {
     public ResponseEntity<List<ChatSession>> getUserSessions(@PathVariable String userId) {
         List<ChatSession> sessions = aiChatService.getUserSessions(userId);
         return ResponseEntity.ok(sessions);
+    }
+
+    /**
+     * 重新加载CSV知识库
+     *
+     * @return 操作结果
+     */
+    @PostMapping("/rag/reload-csv")
+    public ResponseEntity<Map<String, Object>> reloadCsv() {
+        try {
+            csvDocumentLoader.reload();
+            int count = csvDocumentLoader.getLoadedDocumentCount();
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("success", true);
+            result.put("message", "CSV文件重新加载成功");
+            result.put("documentCount", count);
+            return ResponseEntity.ok(result);
+        } catch (Exception e) {
+            Map<String, Object> result = new HashMap<>();
+            result.put("success", false);
+            result.put("message", "加载失败: " + e.getMessage());
+            return ResponseEntity.internalServerError().body(result);
+        }
+    }
+
+    /**
+     * 获取CSV知识库统计信息
+     *
+     * @return 统计信息
+     */
+    @GetMapping("/rag/csv-stats")
+    public ResponseEntity<Map<String, Object>> getCsvStats() {
+        int count = csvDocumentLoader.getLoadedDocumentCount();
+        
+        Map<String, Object> result = new HashMap<>();
+        result.put("documentCount", count);
+        result.put("csvFile", "data/blog_qa.csv");
+        return ResponseEntity.ok(result);
     }
 
     /**
